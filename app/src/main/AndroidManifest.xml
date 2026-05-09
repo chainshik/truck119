@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 인터넷 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 위치 권한 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- 카카오톡 로그인 확인 -->
+    <queries>
+        <package android:name="com.kakao.talk" />
+    </queries>
+
+    <application
+        android:name=".Truck119App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Truck119"
+        tools:targetApi="31">
+
+        <!-- 카카오 로그인 Redirect Activity -->
+        <activity
+            android:name="com.kakao.sdk.auth.AuthCodeHandlerActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="oauth"
+                    android:scheme="kakaoafaf6c17dd49728f43a528931e48dbd8" />
+            </intent-filter>
+        </activity>
+
+        <!-- 메인 -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false" />
+
+        <!-- 차량 등록 -->
+        <activity
+            android:name=".ui.vehicle.VehicleRegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.auth.RepairShopPendingActivity"
+            android:exported="false" />
+
+        <!-- 정비소 회원가입 -->
+        <activity
+            android:name=".ui.auth.RepairShopJoinActivity"
+            android:exported="false" />
+
+
+        <activity android:name=".ui.common.AddressSearchActivity" />
+
+        <!-- 차주 회원가입 -->
+        <activity
+            android:name=".ui.auth.TruckOwnerJoinActivity"
+            android:exported="false" />
+
+        <!-- 회원 유형 선택 -->
+        <activity
+            android:name=".ui.auth.UserTypeSelectActivity"
+            android:exported="false" />
+        <!-- =========================
+             마이페이지 관련 Activity
+        ========================= -->
+
+        <!-- 마이페이지 메인 -->
+        <activity
+            android:name=".ui.mypage.MyPageActivity"
+            android:exported="false" />
+
+        <activity android:name=".ui.repairshop.RepairShopDetailActivity" />
+
+
+        <!-- =========================
+             화물차 회원 메뉴
+        ========================= -->
+
+        <!-- 차량 관리 -->
+        <activity
+            android:name=".ui.vehicle.VehicleManageActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 정비 내역 관리 -->
+        <activity
+            android:name=".ui.maintenance.MaintenanceListActivity"
+            android:exported="false" />
+
+        <!-- 소모품 관리 -->
+        <activity
+            android:name=".ui.consumable.ConsumableManageActivity"
+            android:exported="false" />
+        <!-- 정비 통계  -->
+        <activity
+            android:name=".ui.maintenance.MaintenanceStatsActivity"
+            android:exported="false" />
+
+        <!-- =========================
+             정비소 회원 메뉴
+        ========================= -->
+
+        <!-- 정비소 관리 -->
+        <activity
+            android:name=".ui.repairshop.RepairShopManageActivity"
+            android:exported="false" />
+        <!-- 정비소 정보 수정 -->
+        <activity
+            android:name=".ui.repairshop.RepairShopEditActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.repairshop.RepairShopSelectActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.consumable.ConsumableSelectActivity"
+            android:exported="false" />
+
+
+        <activity android:name=".ui.maintenance.MaintenanceDetailActivity" />
+        <activity android:name=".ui.maintenance.MaintenanceWriteActivity" />
+        <activity android:name=".ui.maintenance.DueSoonActivity" />
+        <activity android:name=".ui.maintenance.FavoriteRepairShopActivity" />
+        <activity android:name=".ui.maintenance.ShopPublicMaintenanceActivity" />
+
+        <!-- 시작 화면: 로그인 -->
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
